@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Saltglass Beacon — Point &amp; Click Adventure</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="game-shell" class="game-shell" role="application" aria-label="The Saltglass Beacon point and click game">
+    <header id="top-bar" class="top-bar">
+      <div class="brand-group">
+        <span class="brand-emblem" aria-hidden="true">✦</span>
+        <h1 class="brand-title">THE SALTGLASS BEACON</h1>
+        <span id="phase-pill" class="phase-pill">Step 0/3 · Gather Tools</span>
+      </div>
+      <div class="toolbar-actions">
+        <button id="btn-mode" class="tool-btn" type="button" title="Toggle Use / Look mode (L)">
+          Mode: <strong id="mode-label">Use</strong> <kbd>L</kbd>
+        </button>
+        <button id="btn-sound" class="tool-btn" type="button" title="Toggle Web Audio sound (M)">
+          Sound: <strong id="sound-label">On</strong>
+        </button>
+        <button id="btn-help" class="tool-btn" type="button" title="Rules &amp; Controls (H)">
+          How to Play <kbd>H</kbd>
+        </button>
+        <button id="btn-restart" class="tool-btn tool-btn-accent" type="button" title="Restart puzzle (R)">
+          Restart <kbd>R</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage-wrap" class="stage-wrap">
+      <canvas id="scene-canvas" width="1280" height="536" aria-label="Painted lantern room scene"></canvas>
+
+      <div id="cursor-badge" class="cursor-badge hidden" aria-hidden="true">
+        <span id="cursor-icon" class="cursor-icon">◈</span>
+        <span id="cursor-text" class="cursor-text">Walk</span>
+      </div>
+
+      <section id="victory-card" class="victory-card hidden" aria-live="polite">
+        <div class="victory-badge">✦ BEACON RESTORED ✦</div>
+        <h2 class="victory-heading">The Harbour Fleet Sees the Shoals</h2>
+        <p id="victory-summary" class="victory-summary">
+          You warmed the Copper Burner with Amber Oil, tuned the Chime Lock with the Brass Reed, and raised the Saltglass Prism Shutter.
+        </p>
+        <div class="victory-stats">
+          <span id="victory-steps" class="stat-chip">3/3 Steps Solved</span>
+          <span id="victory-moves" class="stat-chip">Actions: 0</span>
+        </div>
+        <div class="victory-actions">
+          <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
+          <button id="btn-admire" class="secondary-btn" type="button">Admire the Beacon</button>
+        </div>
+      </section>
+
+      <aside id="help-drawer" class="help-drawer hidden" aria-label="How to play">
+        <div class="help-head">
+          <h2>How to Play</h2>
+          <button id="btn-help-close" class="tool-btn" type="button" aria-label="Close help">Close ✕</button>
+        </div>
+        <p class="help-lead">
+          A gale snuffed Shoalkeep's lighthouse. Explore the lantern room, talk to <strong>Keeper Oren</strong>, collect both tools, and restore the beacon in story order.
+        </p>
+        <ul class="help-list">
+          <li><strong>Left-Click</strong> a hotspot to walk over and Take, Talk, or Use your selected item.</li>
+          <li><strong>Right-Click</strong> (or press <kbd>L</kbd>) to Look closely — hotspots update as the room changes.</li>
+          <li><strong>Inventory</strong>: Click a satchel slot (or press <kbd>1</kbd> / <kbd>2</kbd>) to equip an item; click again or press <kbd>Esc</kbd> to clear.</li>
+          <li><strong>Keyboard</strong>: <kbd>Tab</kbd> cycles hotspots, <kbd>Enter</kbd> interacts, <kbd>R</kbd> restarts.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer id="hud-footer" class="hud-footer">
+      <section id="dialogue-panel" class="dialogue-panel" aria-live="polite">
+        <div class="portrait-frame">
+          <canvas id="portrait-canvas" width="76" height="76" aria-hidden="true"></canvas>
+        </div>
+        <div class="dialogue-body">
+          <div class="dialogue-meta">
+            <span id="speaker-name" class="speaker-name">KEEPER OREN</span>
+            <span id="speaker-role" class="speaker-role">Shoalkeep Watch</span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text">
+            The storm snuffed our beacon, Nira. Grab the Amber Oil and Brass Reed—then let's wake the tower.
+          </p>
+        </div>
+      </section>
+
+      <section id="inventory-strip" class="inventory-strip" aria-label="Inventory satchel">
+        <div class="inv-header">
+          <span class="inv-title">SATCHEL</span>
+          <span id="inv-count" class="inv-count">0 / 2</span>
+        </div>
+        <div id="inventory-slots" class="inventory-slots">
+          <button id="inv-slot-0" class="inv-slot empty" type="button" data-slot="0">
+            <canvas class="inv-icon-canvas" width="48" height="48" aria-hidden="true"></canvas>
+            <div class="inv-slot-text">
+              <span class="inv-item-name">Empty Slot</span>
+              <span class="inv-item-sub">Search the room</span>
+            </div>
+          </button>
+          <button id="inv-slot-1" class="inv-slot empty" type="button" data-slot="1">
+            <canvas class="inv-icon-canvas" width="48" height="48" aria-hidden="true"></canvas>
+            <div class="inv-slot-text">
+              <span class="inv-item-name">Empty Slot</span>
+              <span class="inv-item-sub">Search the room</span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

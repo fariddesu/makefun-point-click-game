@@ -1,0 +1,77 @@
+{
+  "name": "The Saltglass Beacon",
+  "slug": "makefun-point-click-game",
+  "bounty": "best-point-and-click-game-20261206-2000",
+  "genre": "Point-and-Click Adventure",
+  "offline_static": true,
+  "how_to_play": "Play as tide-runner Nira inside Shoalkeep Tower's stormy lantern room alongside Keeper Oren. Collect both tools into your 2-slot satchel, examine hotspots and talk to Keeper Oren for story clues, then use each tool on the lighthouse machinery in the right order to thaw the frost, unlock the prism shutter, and relight the Saltglass Beacon.",
+  "characters": [
+    {
+      "name": "Nira",
+      "role": "Playable protagonist (Tide-Runner)",
+      "visual": "Storm-gold hooded oilskin raincloak, dark cropped bob, leather satchel, animated walk cycle and reach action."
+    },
+    {
+      "name": "Keeper Oren",
+      "role": "Stateful NPC (Shoalkeep Watch)",
+      "visual": "Tall weathered lighthouse keeper in a wide-brimmed sou'wester hat and slate-green storm coat holding a brass spyglass. Remembers what Nira inspects, tries out of order (such as trying the Brass Reed on the frozen Chime Lock), picks up, and solves."
+    }
+  ],
+  "inventory_objects": [
+    {
+      "id": "amber_oil",
+      "name": "Amber Oil",
+      "subtitle": "Warm storm-fuel",
+      "found_at": "Oil Shelf",
+      "used_on": "Copper Burner"
+    },
+    {
+      "id": "brass_reed",
+      "name": "Brass Reed",
+      "subtitle": "B-flat chime key",
+      "found_at": "Chart Desk",
+      "used_on": "Chime Lock"
+    }
+  ],
+  "puzzle_chain": [
+    "Step 0 (Gather Tools): Collect Amber Oil from the Oil Shelf and Brass Reed from the Chart Desk into the 2-slot satchel.",
+    "Step 1 (Thaw Manifold): Use Amber Oil on the Copper Burner to ignite warm amber flames and melt the sea-frost sealing the copper pipes and Chime Lock.",
+    "Step 2 (Unlock Shutter): Sound the Brass Reed at the thawed Chime Lock to spring the acoustic tumblers (trying it before lighting the Copper Burner yields a dull thud that Keeper Oren remembers and explains).",
+    "Step 3 (Restore Beacon & Win): Raise the Beacon Crown shutter to sweep the golden-teal Saltglass Beacon across the stormy ocean, guiding the midnight convoy clear of the shoals, with a Play Again restart."
+  ],
+  "controls": {
+    "mouse_left": "Walk to any point on the stone floor, or walk up and interact with a hotspot (Take, Talk, Use).",
+    "mouse_right_or_L": "Look closely at any hotspot or satchel item; descriptions evolve as the room warms and unlocks.",
+    "satchel_1_2": "Click a satchel slot or press 1 / 2 to equip an item; click again or press Esc to clear.",
+    "keyboard": "Tab cycles hotspots, Enter/Space interacts, H toggles How to Play, M mutes procedural Web Audio sound, R restarts."
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/1-cover.jpg",
+      "role": "Cover",
+      "phase_pill": "Step 1/3 · Tools Ready",
+      "satchel": "2 / 2 (Amber Oil, Brass Reed)",
+      "dialogue_speaker": "KEEPER OREN",
+      "dialogue_line": "Both tools in hand, Nira! Prime the Copper Burner with Amber Oil first—only warm brass will answer the Brass Reed.",
+      "shows": "Full painted stormy lantern-room scene with protagonist Nira and NPC Keeper Oren, three glowing labeled puzzle hotspots (Copper Burner highlighted with 'Light: Copper Burner' action cursor, Beacon Crown, Chime Lock) plus Keeper Oren, dialogue bar with portrait, and satchel strip showing both Amber Oil and Brass Reed."
+    },
+    {
+      "file": "screenshots/2-puzzle.jpg",
+      "role": "Mid-puzzle",
+      "phase_pill": "Step 2/3 · Pipes Thawed",
+      "satchel": "1 / 2 (Amber Oil: Burner lit ✓, Brass Reed: B-flat chime key)",
+      "dialogue_speaker": "KEEPER OREN",
+      "dialogue_line": "Fine work thawing the Copper Burner! Feel the heat in the pipes—now sound your Brass Reed at the Chime Lock.",
+      "shows": "Mid-puzzle progression after using Amber Oil on the Copper Burner: roaring golden flames and heated copper pipes, thawed Chime Lock highlighted with 'Sound: Chime Lock' action cursor cleanly offset to its left, Keeper Oren reacting to what Nira just did, and Amber Oil marked 'Burner lit ✓' beside Brass Reed."
+    },
+    {
+      "file": "screenshots/3-win.jpg",
+      "role": "Win state",
+      "phase_pill": "Step 3/3 · Beacon Lit",
+      "satchel": "0 / 2 (Amber Oil: Burner lit ✓, Brass Reed: Lock opened ✓)",
+      "dialogue_speaker": "KEEPER OREN",
+      "dialogue_line": "The Saltglass Beacon shines again! Every keel off Shoalkeep can read the channel—you saved the midnight fleet, Nira.",
+      "shows": "Win state after unlocking the Chime Lock and raising the Beacon Crown: blazing golden-teal Saltglass Beacon sweeping across the stormy sea, unobstructed silhouettes of Nira and Keeper Oren, celebratory dialogue, and the 'BEACON RESTORED' victory card (3/3 Steps Solved, Actions: 5) with Play Again and Admire the Beacon buttons."
+    }
+  ]
+}

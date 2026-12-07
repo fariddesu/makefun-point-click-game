@@ -1,0 +1,543 @@
+/* The Saltglass Beacon — Coastal Gouache & Aged Brass UI Theme */
+:root {
+  --bg-abyss: #07111a;
+  --panel-slate: #0f1e2b;
+  --panel-deep: #0b1620;
+  --brass-gold: #e4b457;
+  --brass-dim: #8c6a32;
+  --amber-glow: #ffcf6e;
+  --sea-teal: #3f8f96;
+  --frost-ice: #8bd4e6;
+  --parchment: #f6ebd4;
+  --parchment-muted: #b6c4cc;
+  --success-mint: #7ce2b0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #122737 0%, var(--bg-abyss) 80%);
+  color: var(--parchment);
+  font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.game-shell {
+  width: min(1280px, 100vw);
+  height: min(720px, 100vh);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-deep);
+  border: 2px solid var(--brass-dim);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(246, 235, 212, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top Bar */
+.top-bar {
+  height: 46px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #15293a 0%, #0d1b27 100%);
+  border-bottom: 2px solid var(--brass-dim);
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-emblem {
+  color: var(--amber-glow);
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(255, 207, 110, 0.7);
+}
+
+.brand-title {
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--parchment);
+  font-weight: 700;
+}
+
+.phase-pill {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(63, 143, 150, 0.22);
+  border: 1px solid rgba(139, 212, 230, 0.45);
+  color: #d6f4fb;
+}
+
+.phase-pill.warm {
+  background: rgba(228, 180, 87, 0.2);
+  border-color: rgba(255, 207, 110, 0.65);
+  color: #ffe7ad;
+}
+
+.phase-pill.lit {
+  background: rgba(124, 226, 176, 0.22);
+  border-color: rgba(124, 226, 176, 0.75);
+  color: #d5ffea;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: var(--parchment);
+  background: rgba(11, 22, 32, 0.8);
+  border: 1px solid rgba(228, 180, 87, 0.4);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.tool-btn:hover,
+.tool-btn:focus-visible {
+  background: rgba(228, 180, 87, 0.22);
+  border-color: var(--amber-glow);
+  outline: none;
+}
+
+.tool-btn.active-mode {
+  background: rgba(139, 212, 230, 0.24);
+  border-color: var(--frost-ice);
+  color: #e6fbff;
+}
+
+.tool-btn-accent {
+  border-color: rgba(255, 207, 110, 0.65);
+}
+
+kbd {
+  font-family: "Consolas", monospace;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--amber-glow);
+}
+
+/* Main Painted Stage */
+.stage-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #08131d;
+  overflow: hidden;
+}
+
+#scene-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+/* Custom Responsive Action Cursor Tooltip */
+.cursor-badge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(11, 22, 33, 0.94);
+  border: 1.5px solid var(--amber-glow);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 12px rgba(255, 207, 110, 0.28);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff4d6;
+  white-space: nowrap;
+  transform: translate(16px, -36px);
+}
+
+.cursor-badge.look-mode {
+  border-color: var(--frost-ice);
+  color: #dff8ff;
+}
+
+.cursor-icon {
+  color: var(--amber-glow);
+  font-size: 14px;
+}
+
+.cursor-badge.look-mode .cursor-icon {
+  color: var(--frost-ice);
+}
+
+/* Victory Overlay Card (docked cleanly at upper-left so Copper Burner, Beacon, Nira & Oren all stay unobstructed!) */
+.victory-card {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  width: 364px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(13, 27, 39, 0.94) 0%, rgba(22, 41, 56, 0.92) 100%);
+  border: 2px solid var(--amber-glow);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 207, 110, 0.25);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.victory-badge {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--amber-glow);
+}
+
+.victory-heading {
+  font-size: 20px;
+  line-height: 1.15;
+  color: #fff7e2;
+}
+
+.victory-summary {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.38;
+  color: #d7e3ea;
+}
+
+.victory-stats {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.stat-chip {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 207, 110, 0.15);
+  border: 1px solid rgba(255, 207, 110, 0.45);
+  color: #ffe8b3;
+}
+
+.victory-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.primary-btn,
+.secondary-btn {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 100ms ease, filter 120ms ease;
+}
+
+.primary-btn {
+  background: linear-gradient(180deg, #ffd479 0%, #d89634 100%);
+  color: #161006;
+  border: 1px solid #ffebb3;
+  box-shadow: 0 4px 14px rgba(216, 150, 52, 0.45);
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: rgba(15, 30, 43, 0.85);
+  color: var(--parchment);
+  border: 1px solid rgba(228, 180, 87, 0.55);
+}
+
+.secondary-btn:hover {
+  background: rgba(228, 180, 87, 0.18);
+}
+
+/* Help Drawer */
+.help-drawer {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  width: 390px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(11, 22, 33, 0.96);
+  border: 2px solid var(--brass-gold);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75);
+  z-index: 20;
+}
+
+.help-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.help-head h2 {
+  font-size: 19px;
+  color: var(--amber-glow);
+}
+
+.help-lead {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--parchment);
+  margin-bottom: 10px;
+}
+
+.help-list {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.48;
+  color: #d2e0e7;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Bottom HUD Footer: Dialogue + Inventory Strip */
+.hud-footer {
+  height: 138px;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 12px;
+  padding: 11px 16px;
+  background: linear-gradient(180deg, #10202e 0%, #09131c 100%);
+  border-top: 2px solid var(--brass-gold);
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.dialogue-panel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(8, 17, 26, 0.85);
+  border: 1.5px solid rgba(228, 180, 87, 0.45);
+  min-width: 0;
+}
+
+.portrait-frame {
+  width: 78px;
+  height: 78px;
+  border-radius: 10px;
+  border: 2px solid var(--brass-gold);
+  background: #0d1d2a;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+#portrait-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dialogue-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dialogue-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.speaker-name {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--amber-glow);
+}
+
+.speaker-role {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: var(--parchment-muted);
+}
+
+.dialogue-text {
+  font-size: 17px;
+  line-height: 1.32;
+  color: #fff6e4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+/* Inventory Strip (2 clear illustrated object slots) */
+.inventory-strip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(8, 17, 26, 0.88);
+  border: 1.5px solid rgba(228, 180, 87, 0.55);
+}
+
+.inv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.inv-title {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--brass-gold);
+}
+
+.inv-count {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #d6f4fb;
+}
+
+.inventory-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+}
+
+.inv-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #162b3d 0%, #0e1e2c 100%);
+  border: 2px solid rgba(228, 180, 87, 0.52);
+  color: var(--parchment);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease, transform 90ms ease;
+}
+
+.inv-slot:hover:not(.empty):not(.spent) {
+  border-color: var(--amber-glow);
+  transform: translateY(-1px);
+}
+
+.inv-slot.selected {
+  background: linear-gradient(180deg, #2b4448 0%, #1a3038 100%);
+  border-color: #ffe08a;
+  box-shadow: 0 0 0 2px rgba(255, 224, 138, 0.35), 0 0 18px rgba(255, 207, 110, 0.42);
+}
+
+.inv-slot.empty {
+  background: rgba(10, 20, 30, 0.6);
+  border: 1.5px dashed rgba(139, 212, 230, 0.25);
+  color: rgba(182, 196, 204, 0.55);
+  cursor: default;
+}
+
+.inv-slot.spent {
+  background: rgba(12, 27, 32, 0.72);
+  border: 1.5px solid rgba(124, 226, 176, 0.45);
+  color: #a9dbc2;
+  cursor: default;
+}
+
+.inv-icon-canvas {
+  width: 48px;
+  height: 48px;
+  border-radius: 7px;
+  background: rgba(7, 15, 23, 0.72);
+  border: 1px solid rgba(228, 180, 87, 0.32);
+  flex-shrink: 0;
+}
+
+.inv-slot-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.inv-item-name {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff4d8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inv-slot.empty .inv-item-name {
+  color: rgba(182, 196, 204, 0.65);
+  font-weight: 600;
+}
+
+.inv-slot.spent .inv-item-name {
+  color: var(--success-mint);
+}
+
+.inv-item-sub {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: #a9c3cf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hidden {
+  display: none !important;
+}
