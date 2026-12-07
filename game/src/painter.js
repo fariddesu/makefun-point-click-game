@@ -1688,11 +1688,12 @@ function drawDiegeticGlintsAndLabels(ctx, state, t, activeId) {
     drawSparkleGlint(ctx, g.x, g.y, 5.5 + wave * 4.5, 0.45 + wave * 0.5);
   });
 
-  // Crisp legible floating pill labels for ALL 6 hotspots (including Oil Shelf & Chart Desk!)
+  // Crisp legible floating pill labels for ALL 6 hotspots (dim & shrink completed pickup desks so 3 active puzzles dominate!)
   for (const spot of HOTSPOTS) {
     const isHovered = activeId === spot.id;
     const usable = spot.isUsable(state);
     const solved = spot.isSolved(state);
+    const mutedDesk = spot.kind === 'pickup' && solved && !isHovered;
 
     const ax = spot.labelAnchor.x;
     const ay = spot.labelAnchor.y;
@@ -1700,26 +1701,34 @@ function drawDiegeticGlintsAndLabels(ctx, state, t, activeId) {
     const text = `${prefix}${spot.label}`;
 
     ctx.save();
-    ctx.font = isHovered ? '700 14px "Trebuchet MS", sans-serif' : '700 13px "Trebuchet MS", sans-serif';
+    ctx.font = isHovered
+      ? '700 14px "Trebuchet MS", sans-serif'
+      : mutedDesk
+        ? '600 11.5px "Trebuchet MS", sans-serif'
+        : '700 13.5px "Trebuchet MS", sans-serif';
     const textW = ctx.measureText(text).width;
-    const pillW = textW + 22;
-    const pillH = 26;
+    const pillW = textW + (mutedDesk ? 16 : 22);
+    const pillH = mutedDesk ? 21 : 26;
     const px = Math.max(10, Math.min(STAGE_WIDTH - pillW - 10, ax - pillW / 2));
     const py = Math.max(8, ay - pillH / 2);
 
     ctx.fillStyle = isHovered
       ? 'rgba(24, 44, 58, 0.96)'
-      : solved && spot.kind !== 'npc'
-        ? 'rgba(13, 34, 34, 0.88)'
-        : 'rgba(10, 21, 31, 0.9)';
+      : mutedDesk
+        ? 'rgba(10, 22, 28, 0.62)'
+        : solved && spot.kind !== 'npc'
+          ? 'rgba(13, 34, 34, 0.88)'
+          : 'rgba(10, 21, 31, 0.92)';
     ctx.strokeStyle = isHovered
       ? '#ffe48f'
-      : solved && spot.kind !== 'npc'
-        ? '#7ce2b0'
-        : usable
-          ? 'rgba(242, 193, 84, 0.84)'
-          : 'rgba(139, 212, 230, 0.44)';
-    ctx.lineWidth = isHovered ? 2.2 : 1.5;
+      : mutedDesk
+        ? 'rgba(124, 226, 176, 0.34)'
+        : solved && spot.kind !== 'npc'
+          ? '#7ce2b0'
+          : usable
+            ? 'rgba(242, 193, 84, 0.88)'
+            : 'rgba(139, 212, 230, 0.44)';
+    ctx.lineWidth = isHovered ? 2.2 : mutedDesk ? 1.1 : 1.6;
 
     ctx.beginPath();
     ctx.roundRect(px, py, pillW, pillH, 999);
@@ -1728,9 +1737,11 @@ function drawDiegeticGlintsAndLabels(ctx, state, t, activeId) {
 
     ctx.fillStyle = isHovered
       ? '#fff6db'
-      : solved && spot.kind !== 'npc'
-        ? '#aef0cf'
-        : '#f7e9cc';
+      : mutedDesk
+        ? 'rgba(174, 232, 206, 0.68)'
+        : solved && spot.kind !== 'npc'
+          ? '#aef0cf'
+          : '#f7e9cc';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, px + pillW / 2, py + pillH / 2 + 0.5);

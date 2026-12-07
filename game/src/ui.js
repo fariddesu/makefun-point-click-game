@@ -117,24 +117,34 @@ export function createHudController() {
       const rect = canvasEl.getBoundingClientRect();
       const scaleX = rect.width / canvasEl.width;
       const scaleY = rect.height / canvasEl.height;
-      const anchorX = state.pointer.inside
-        ? state.pointer.x * scaleX
-        : spot
-          ? (spot.rect.x + spot.rect.w / 2) * scaleX
-          : rect.width / 2;
-      const anchorY = state.pointer.inside
-        ? state.pointer.y * scaleY
-        : spot
-          ? (spot.rect.y + spot.rect.h * 0.42) * scaleY
-          : rect.height / 2;
+      const badgeW = els.cursorBadge.offsetWidth || 195;
 
-      const badgeW = els.cursorBadge.offsetWidth || 210;
-      const flipLeft = anchorX > rect.width * 0.56;
-      const rawX = flipLeft ? anchorX - badgeW - 24 : anchorX;
-      const clampedX = Math.max(12, Math.min(rect.width - badgeW - 20, rawX));
-      const clampedY = Math.max(46, Math.min(rect.height - 16, anchorY));
-      els.cursorBadge.style.left = `${clampedX}px`;
-      els.cursorBadge.style.top = `${clampedY}px`;
+      // Keep hotspot action badges in clean open sky clear of prop dials and neighboring pills
+      if (spot && spot.id === 'copper_burner') {
+        els.cursorBadge.style.left = `${Math.max(12, 286 * scaleX)}px`;
+        els.cursorBadge.style.top = `${196 * scaleY}px`;
+      } else if (spot && spot.id === 'chime_lock') {
+        els.cursorBadge.style.left = `${734 * scaleX}px`;
+        els.cursorBadge.style.top = `${168 * scaleY}px`;
+      } else {
+        const anchorX = state.pointer.inside
+          ? state.pointer.x * scaleX
+          : spot
+            ? (spot.rect.x + spot.rect.w / 2) * scaleX
+            : rect.width / 2;
+        const anchorY = state.pointer.inside
+          ? state.pointer.y * scaleY
+          : spot
+            ? (spot.rect.y + spot.rect.h * 0.42) * scaleY
+            : rect.height / 2;
+
+        const flipLeft = anchorX > rect.width * 0.56;
+        const rawX = flipLeft ? anchorX - badgeW - 24 : anchorX;
+        const clampedX = Math.max(12, Math.min(rect.width - badgeW - 20, rawX));
+        const clampedY = Math.max(46, Math.min(rect.height - 16, anchorY));
+        els.cursorBadge.style.left = `${clampedX}px`;
+        els.cursorBadge.style.top = `${clampedY}px`;
+      }
     }
   }
 
