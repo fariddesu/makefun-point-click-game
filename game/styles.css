@@ -201,74 +201,74 @@ kbd {
   color: var(--frost-ice);
 }
 
-/* Victory Overlay Card (docked cleanly at upper-left so Copper Burner, Beacon, Nira & Oren all stay unobstructed!) */
+/* Victory Overlay Card (slim upper-left sky card — zero overlap with Oil Shelf or Copper Burner!) */
 .victory-card {
   position: absolute;
-  left: 20px;
-  top: 16px;
-  width: 364px;
-  padding: 15px 18px;
-  border-radius: 12px;
-  background: linear-gradient(155deg, rgba(13, 27, 39, 0.94) 0%, rgba(22, 41, 56, 0.92) 100%);
+  left: 14px;
+  top: 12px;
+  width: 294px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: linear-gradient(155deg, rgba(11, 24, 36, 0.94) 0%, rgba(20, 38, 52, 0.92) 100%);
   border: 2px solid var(--amber-glow);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 207, 110, 0.25);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68), 0 0 24px rgba(255, 207, 110, 0.24);
   z-index: 12;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .victory-badge {
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.16em;
   color: var(--amber-glow);
 }
 
 .victory-heading {
-  font-size: 20px;
+  font-size: 17px;
   line-height: 1.15;
   color: #fff7e2;
 }
 
 .victory-summary {
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  font-size: 13px;
-  line-height: 1.38;
+  font-size: 11.5px;
+  line-height: 1.34;
   color: #d7e3ea;
 }
 
 .victory-stats {
   display: flex;
-  gap: 8px;
-  margin-top: 2px;
+  gap: 6px;
+  margin-top: 1px;
 }
 
 .stat-chip {
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(255, 207, 110, 0.15);
+  background: rgba(255, 207, 110, 0.16);
   border: 1px solid rgba(255, 207, 110, 0.45);
   color: #ffe8b3;
 }
 
 .victory-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .primary-btn,
 .secondary-btn {
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 9px 16px;
-  border-radius: 8px;
+  padding: 7px 12px;
+  border-radius: 7px;
   cursor: pointer;
   transition: transform 100ms ease, filter 120ms ease;
 }
